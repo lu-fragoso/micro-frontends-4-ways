@@ -1,0 +1,86 @@
+/* Design tokens. Identicos nas tres formas construidas — e carregados pelo
+   shell, nunca pelo micro frontend, porque e o shell que e dono do enquadramento
+   visual do portal. */
+:root {
+  --mfe-font-stack: ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --mfe-mono-stack: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --mfe-surface: #ffffff;
+  --mfe-surface-muted: #f4f6f8;
+  --mfe-border: #d9dee3;
+  --mfe-ink: #16212b;
+  --mfe-ink-muted: #5b6b78;
+  --mfe-accent: #1f6feb;
+  --mfe-accent-soft: #e8f0fe;
+  --mfe-radius: 6px;
+  --mfe-gap: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mfe-font-stack);
+  color: var(--mfe-ink);
+  background: var(--mfe-surface-muted);
+}
+
+.portal {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.portal__header {
+  border-bottom: 1px solid var(--mfe-border);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.portal__title {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.portal__form {
+  margin: 0;
+  color: var(--mfe-ink-muted);
+  font-family: var(--mfe-mono-stack);
+  font-size: 13px;
+}
+
+.portal__nav {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.portal__nav a {
+  padding: 4px 10px;
+  border: 1px solid var(--mfe-border);
+  border-radius: var(--mfe-radius);
+  background: var(--mfe-surface);
+  color: var(--mfe-ink);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.portal__nav a[aria-current='page'] {
+  background: var(--mfe-accent-soft);
+  border-color: var(--mfe-accent);
+}
+
+.portal__panes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.portal__slot {
+  background: var(--mfe-surface);
+  border: 1px solid var(--mfe-border);
+  border-radius: var(--mfe-radius);
+  padding: 16px;
+}

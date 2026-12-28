@@ -1,0 +1,13 @@
+# LF em tudo o que e texto. Bytes de bundle mudam com CRLF, e o guarda de
+# determinismo do benchmark morreria numa maquina Windows sem esta linha.
+* text=auto eol=lf
+
+# Artefatos binarios: nao normalizar fim de linha, sob pena de corromper.
+*.tgz                binary
+*.png                binary
+*.woff2              binary
+
+/.yarn/**            linguist-vendored
+/.yarn/releases/*    binary
+/.yarn/plugins/**/*  binary
+/.pnp.*              binary linguist-generated

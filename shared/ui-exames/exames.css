@@ -1,0 +1,77 @@
+/* Estilos da lista e do detalhe de exames. Mesma regra da agenda: a interface e
+   a variavel de controle, entao ela e escrita uma vez e viaja igual. */
+.exames__title {
+  margin: 0 0 2px;
+  font-size: 16px;
+}
+
+.exames__filter {
+  margin: 0 0 12px;
+  color: var(--mfe-ink-muted, #5b6b78);
+  font-size: 13px;
+}
+
+.exames__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.exames__row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid var(--mfe-border, #d9dee3);
+  border-radius: var(--mfe-radius, 6px);
+  background: var(--mfe-surface, #fff);
+  font: inherit;
+  cursor: pointer;
+}
+
+.exames__row[aria-expanded='true'] {
+  border-color: var(--mfe-accent, #1f6feb);
+  background: var(--mfe-accent-soft, #e8f0fe);
+}
+
+.exames__id {
+  font-family: var(--mfe-mono-stack, monospace);
+  font-size: 13px;
+}
+
+.exames__patient {
+  display: block;
+  color: var(--mfe-ink-muted, #5b6b78);
+  font-size: 12px;
+}
+
+.exames__status {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mfe-ink-muted, #5b6b78);
+}
+
+.exames__detail {
+  margin-top: 12px;
+  border-top: 1px solid var(--mfe-border, #d9dee3);
+  padding-top: 10px;
+}
+
+.exames__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.exames__table th,
+.exames__table td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--mfe-border, #d9dee3);
+}

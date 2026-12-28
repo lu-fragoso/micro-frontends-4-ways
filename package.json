@@ -1,0 +1,50 @@
+{
+  "name": "micro-frontends-4-ways",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "yarn@4.19.0",
+  "workspaces": [
+    "01-build-time/mfe-agenda",
+    "01-build-time/mfe-exames",
+    "01-build-time/shell"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "yarn typecheck && yarn build:all && yarn deploy:all",
+    "build:all": "node tools/build.ts --all",
+    "build:00": "node tools/build.ts --form 00-monolito",
+    "build:01": "node tools/build.ts --form 01-build-time",
+    "build:02": "node tools/build.ts --form 02-js-functions",
+    "deploy:all": "node tools/deploy.ts --all",
+    "serve": "node tools/serve.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "benchmark": "node benchmark/run.ts",
+    "binary-test": "node benchmark/binary-test/run.ts",
+    "binary-test:falsify": "node benchmark/binary-test/falsify.ts",
+    "depcruise": "depcruise --config .dependency-cruiser.cjs shared 00-monolito 01-build-time 02-js-functions benchmark tools"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19.3.1",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/compiler-dom": "^3.5.48",
+    "@vue/test-utils": "^2.6.0",
+    "dependency-cruiser": "^18.9.1",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

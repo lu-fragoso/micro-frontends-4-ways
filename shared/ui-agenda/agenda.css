@@ -1,0 +1,59 @@
+/* Estilos da agenda. Viajam junto com o componente React em todas as formas,
+   para que a interface seja byte a byte a mesma e a diferenca medida seja a
+   fiacao de integracao. */
+.agenda__title {
+  margin: 0 0 2px;
+  font-size: 16px;
+}
+
+.agenda__day {
+  margin: 0 0 12px;
+  color: var(--mfe-ink-muted, #5b6b78);
+  font-size: 13px;
+}
+
+.agenda__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.agenda__row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid var(--mfe-border, #d9dee3);
+  border-radius: var(--mfe-radius, 6px);
+  background: var(--mfe-surface, #fff);
+  font: inherit;
+  cursor: pointer;
+}
+
+.agenda__row[aria-pressed='true'] {
+  border-color: var(--mfe-accent, #1f6feb);
+  background: var(--mfe-accent-soft, #e8f0fe);
+}
+
+.agenda__time {
+  font-family: var(--mfe-mono-stack, monospace);
+  font-size: 13px;
+}
+
+.agenda__practitioner {
+  display: block;
+  color: var(--mfe-ink-muted, #5b6b78);
+  font-size: 12px;
+}
+
+.agenda__status {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mfe-ink-muted, #5b6b78);
+}

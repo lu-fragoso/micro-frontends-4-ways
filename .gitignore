@@ -41,3 +41,20 @@ pnpm-debug.log*
 # sistema operacional
 .DS_Store
 Thumbs.db
+
+# area de deploy: os artefatos servidos por porta. Gerada por tools/deploy.ts
+.deploy/
+
+# metadados do grafo de modulos, gerados pelo plugin de build e lidos pelo
+# benchmark de bytes. Fora de dist/ de proposito: nao podem contar bytes.
+.build-meta/
+
+# scratch do teste binario
+.tmp/
+
+# playwright
+test-results/
+playwright-report/
+
+# sonda temporaria das regras de dependency-cruiser (ver tools/dependency-rules.spec.ts)
+__depcruise_probe__*
