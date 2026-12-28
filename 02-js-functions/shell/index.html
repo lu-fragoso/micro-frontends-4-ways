@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portal hospitalar — 02-js-functions</title>
+
+    <!-- As origens dos dois micro frontends estao escritas a mao aqui, e e
+         assim que esta forma funciona: o shell referencia uma URL FIXA, sem
+         hash de conteudo, e e por isso que uma versao nova do micro frontend
+         chega sem o shell ser reconstruido.
+
+         A tabela de portas canonica e `tools/forms.ts`; o spec
+         `02-js-functions/shell/origins.spec.ts` falha se estes enderecos
+         divergirem dela.
+
+         Scripts classicos de outra origem NAO sao requisicao CORS: nao ha
+         cabecalho `Access-Control-Allow-Origin` nos hosts 8021 e 8022, e eles
+         carregam assim mesmo. Isso e medido, nao suposto — ver
+         `forms[].crossOrigin` em `benchmark/results.json`. -->
+    <link rel="stylesheet" href="http://localhost:8021/entry.css" />
+    <link rel="stylesheet" href="http://localhost:8022/entry.css" />
+    <script src="http://localhost:8021/entry.js"></script>
+    <script src="http://localhost:8022/entry.js"></script>
+  </head>
+  <body>
+    <div class="portal">
+      <header class="portal__header">
+        <h1 class="portal__title">Portal hospitalar</h1>
+        <p class="portal__form" data-testid="form-id">02-js-functions · entry points no window</p>
+        <nav class="portal__nav" data-testid="portal-nav">
+          <a href="#/portal" data-route="portal">Portal</a>
+          <a href="#/agenda" data-route="agenda">Agenda</a>
+          <a href="#/exames" data-route="exames">Exames</a>
+        </nav>
+      </header>
+      <main class="portal__panes" data-testid="portal-panes">
+        <div class="portal__slot" id="slot-agenda"></div>
+        <div class="portal__slot" id="slot-exames"></div>
+      </main>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
