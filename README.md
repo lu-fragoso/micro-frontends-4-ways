@@ -11,8 +11,8 @@
 ## A conclusão
 
 Sobre um monólito que faz exatamente a mesma coisa, a integração em tempo de
-build custa **+867 bytes gzip** e a integração por funções JavaScript custa
-**+2 681 bytes gzip** — ruído perto dos **94 862 bytes gzip** do piso. O custo
+build custa **+868 bytes gzip** e a integração por funções JavaScript custa
+**+2 682 bytes gzip** — ruído perto dos **94 860 bytes gzip** do piso. O custo
 de bytes **não** é o que separa as duas formas.
 
 O que separa é o teste binário: **`01-build-time` responde `não` e
@@ -144,14 +144,14 @@ versão nova do micro frontend chega sem o shell ser reconstruído.
 
 | Forma | Arquivos entregues | Bruto | Gzip | Δ gzip sobre o monólito |
 |---|---:|---:|---:|---:|
-| `00-monolito` | 3 | 292 376 | 94 862 | 0 |
-| `01-build-time` | 3 | 295 409 | 95 729 | **+867** |
-| `02-js-functions` | 7 | 297 590 | 97 543 | **+2 681** |
+| `00-monolito` | 3 | 292 372 | 94 860 | 0 |
+| `01-build-time` | 3 | 295 405 | 95 728 | **+868** |
+| `02-js-functions` | 7 | 297 586 | 97 542 | **+2 682** |
 
 O número publicado em destaque é o **delta**, não o total. As três construções
 montam a mesma interface, com o mesmo React e o mesmo Vue, nas mesmas versões,
 sob um `yarn.lock` só — então o piso cancela o peso dos frameworks em vez de
-escondê-lo. `94 862` dos `97 543` bytes do `02-js-functions` são a aplicação.
+escondê-lo. `94 860` dos `97 542` bytes do `02-js-functions` são a aplicação.
 
 **A duplicação que apareceu**, e que é o custo estrutural da entrega separada:
 o `02-js-functions` emite **3 módulos em mais de um artefato, 10 898 bytes

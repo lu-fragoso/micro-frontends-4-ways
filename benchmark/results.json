@@ -52,8 +52,8 @@
           ],
           "fileCount": 3,
           "chunkCount": 1,
-          "totalRawBytes": 292376,
-          "totalGzipBytes": 94862,
+          "totalRawBytes": 292372,
+          "totalGzipBytes": 94860,
           "deltaOverMonolithRaw": 0,
           "deltaOverMonolithGzip": 0,
           "frameworkCopies": {
@@ -120,10 +120,10 @@
           ],
           "fileCount": 3,
           "chunkCount": 1,
-          "totalRawBytes": 295409,
-          "totalGzipBytes": 95729,
+          "totalRawBytes": 295405,
+          "totalGzipBytes": 95728,
           "deltaOverMonolithRaw": 3033,
-          "deltaOverMonolithGzip": 867,
+          "deltaOverMonolithGzip": 868,
           "frameworkCopies": {
             "react": 1,
             "vue": 1
@@ -205,10 +205,10 @@
           ],
           "fileCount": 7,
           "chunkCount": 3,
-          "totalRawBytes": 297590,
-          "totalGzipBytes": 97543,
+          "totalRawBytes": 297586,
+          "totalGzipBytes": 97542,
           "deltaOverMonolithRaw": 5214,
-          "deltaOverMonolithGzip": 2681,
+          "deltaOverMonolithGzip": 2682,
           "frameworkCopies": {
             "react": 1,
             "vue": 1

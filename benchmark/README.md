@@ -1,9 +1,9 @@
 # Medição — bytes entregues e o teste binário da §5.3
 
 **Conclusão, em três linhas.** Sobre um monólito que faz exatamente a mesma
-coisa, a integração em tempo de build custa **+867 bytes gzip** e a integração
-por funções JavaScript custa **+2 681 bytes gzip** — as duas são ruído perto
-dos **94 862 bytes gzip** do piso. O que separa as duas formas não é o
+coisa, a integração em tempo de build custa **+868 bytes gzip** e a integração
+por funções JavaScript custa **+2 682 bytes gzip** — as duas são ruído perto
+dos **94 860 bytes gzip** do piso. O que separa as duas formas não é o
 tamanho: é que uma passa no teste binário da §5.3 e a outra não, e a que passa
 precisa de **2 comandos** contra **7** da que não passa.
 
@@ -50,9 +50,9 @@ emitidos, e é o emitido que o usuário baixa.
 
 | Forma | Arquivos | Bruto | Gzip | Δ gzip sobre o monólito |
 |---|---:|---:|---:|---:|
-| `00-monolito` | 3 | 292 376 | 94 862 | 0 |
-| `01-build-time` | 3 | 295 409 | 95 729 | **+867** |
-| `02-js-functions` | 7 | 297 590 | 97 543 | **+2 681** |
+| `00-monolito` | 3 | 292 372 | 94 860 | 0 |
+| `01-build-time` | 3 | 295 405 | 95 728 | **+868** |
+| `02-js-functions` | 7 | 297 586 | 97 542 | **+2 682** |
 
 | Forma | Deploy independente | Comandos até o marcador aparecer | Artefato do shell mudou? |
 |---|---|---:|---|
@@ -65,9 +65,9 @@ emitidos, e é o emitido que o usuário baixa.
 **1. A interface é idêntica nas três formas por construção, e por isso o
 `totalGzipBytes` sozinho não diz nada.** Os três artefatos montam o mesmo React
 e o mesmo Vue, nas mesmas versões, sob um `yarn.lock` só. O piso cancela o peso
-dos frameworks: `94 862` dos `97 543` bytes gzip do `02-js-functions` são a
+dos frameworks: `94 860` dos `97 542` bytes gzip do `02-js-functions` são a
 aplicação, não a arquitetura. O número honesto é `deltaOverMonolithGzip`, e ele
-é **+867** e **+2 681**.
+é **+868** e **+2 682**.
 
 **2. `frameworkCopies` dá 1 React e 1 Vue nas três formas, e isso é um
 não-achado declarado.** A métrica existe para apanhar duas cópias do mesmo

@@ -44,18 +44,18 @@ describe('bundle measurement', () => {
   })
 
   it('pins the published byte figures', () => {
-    expect(published('00-monolito').totalRawBytes).toBe(292_376)
-    expect(published('00-monolito').totalGzipBytes).toBe(94_862)
-    expect(published('01-build-time').totalRawBytes).toBe(295_409)
-    expect(published('01-build-time').totalGzipBytes).toBe(95_729)
-    expect(published('02-js-functions').totalRawBytes).toBe(297_590)
-    expect(published('02-js-functions').totalGzipBytes).toBe(97_543)
+    expect(published('00-monolito').totalRawBytes).toBe(292_372)
+    expect(published('00-monolito').totalGzipBytes).toBe(94_860)
+    expect(published('01-build-time').totalRawBytes).toBe(295_405)
+    expect(published('01-build-time').totalGzipBytes).toBe(95_728)
+    expect(published('02-js-functions').totalRawBytes).toBe(297_586)
+    expect(published('02-js-functions').totalGzipBytes).toBe(97_542)
   })
 
   it('pins the delta over the monolith — the number the README leads with', () => {
     expect(published('00-monolito').deltaOverMonolithGzip).toBe(0)
-    expect(published('01-build-time').deltaOverMonolithGzip).toBe(867)
-    expect(published('02-js-functions').deltaOverMonolithGzip).toBe(2_681)
+    expect(published('01-build-time').deltaOverMonolithGzip).toBe(868)
+    expect(published('02-js-functions').deltaOverMonolithGzip).toBe(2_682)
   })
 
   it('pins the artifact counts', () => {
