@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "mutation": {
+    "file": "shared/ui-exames/build-marker.ts",
+    "from": "v1",
+    "to": "v2"
+  },
+  "forms": {
+    "00-monolito": {
+      "independentBuildPossible": false,
+      "baselineMarkerVisible": true,
+      "baselineServedBytesContainMarker": true,
+      "markerVisibleAfterMfeOnlyDeploy": false,
+      "shellArtifactsChanged": false,
+      "servedBytesContainNewMarker": false,
+      "reflectsWithoutShellRebuild": false,
+      "stepsAttempted": [],
+      "stepsUntilMarkerVisible": [
+        "node tools/build.ts --form 00-monolito --target shell",
+        "node tools/deploy.ts --form 00-monolito --target shell"
+      ],
+      "markerVisibleAfterFullChain": true,
+      "shellArtifactsChangedAfterFullChain": true
+    },
+    "01-build-time": {
+      "independentBuildPossible": true,
+      "baselineMarkerVisible": true,
+      "baselineServedBytesContainMarker": true,
+      "markerVisibleAfterMfeOnlyDeploy": false,
+      "shellArtifactsChanged": false,
+      "servedBytesContainNewMarker": false,
+      "reflectsWithoutShellRebuild": false,
+      "stepsAttempted": [
+        "node tools/build.ts --form 01-build-time --target mfe-exames",
+        "node tools/deploy.ts --form 01-build-time --target mfe-exames"
+      ],
+      "stepsUntilMarkerVisible": [
+        "node tools/build.ts --form 01-build-time --target mfe-exames",
+        "node tools/deploy.ts --form 01-build-time --target mfe-exames",
+        "node tools/version-bump.ts --package mfe-exames --version 1.0.1",
+        "node .yarn/releases/yarn-4.19.0.cjs workspace mfe-exames pack --out ../registry/%s-%v.tgz",
+        "node .yarn/releases/yarn-4.19.0.cjs install",
+        "node tools/build.ts --form 01-build-time --target shell",
+        "node tools/deploy.ts --form 01-build-time --target shell"
+      ],
+      "markerVisibleAfterFullChain": true,
+      "shellArtifactsChangedAfterFullChain": true
+    },
+    "02-js-functions": {
+      "independentBuildPossible": true,
+      "baselineMarkerVisible": true,
+      "baselineServedBytesContainMarker": true,
+      "markerVisibleAfterMfeOnlyDeploy": true,
+      "shellArtifactsChanged": false,
+      "servedBytesContainNewMarker": true,
+      "reflectsWithoutShellRebuild": true,
+      "stepsAttempted": [
+        "node tools/build.ts --form 02-js-functions --target mfe-exames",
+        "node tools/deploy.ts --form 02-js-functions --target mfe-exames"
+      ],
+      "stepsUntilMarkerVisible": [
+        "node tools/build.ts --form 02-js-functions --target mfe-exames",
+        "node tools/deploy.ts --form 02-js-functions --target mfe-exames"
+      ],
+      "markerVisibleAfterFullChain": true,
+      "shellArtifactsChangedAfterFullChain": false
+    }
+  }
+}

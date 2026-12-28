@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "environment": {
+    "node": "v24",
+    "vite": "8.4.6",
+    "react": "19.3.1",
+    "reactDom": "19.3.1",
+    "vue": "3.5.48",
+    "buildTarget": "es2022",
+    "minifier": "oxc",
+    "gzipLevel": 9
+  },
+  "scope": {
+    "formsBuilt": [
+      "00-monolito",
+      "01-build-time",
+      "02-js-functions"
+    ],
+    "formsPlannedNotBuilt": [
+      "03-web-components",
+      "04-iframes",
+      "05-module-federation"
+    ],
+    "configuration": "bundled",
+    "note": "Only the bundled configuration was built. The shared configuration (externalised framework plus a hand written import map) is not measured here."
+  },
+  "mutation": {
+    "file": "shared/ui-exames/build-marker.ts",
+    "from": "v1",
+    "to": "v2"
+  },
+  "forms": [
+    {
+      "form": "00-monolito",
+      "inSyllabus": false,
+      "integration": "none",
+      "contractCheckedAt": "build",
+      "frameworkSharing": "single-bundle",
+      "stableEntryPoints": [],
+      "crossOrigin": null,
+      "ports": [
+        {
+          "port": 8000,
+          "role": "shell",
+          "deliberatelyEmpty": false
+        }
+      ],
+      "builds": {
+        "bundled": {
+          "deliveredRoles": [
+            "shell"
+          ],
+          "fileCount": 3,
+          "chunkCount": 1,
+          "totalRawBytes": 292376,
+          "totalGzipBytes": 94862,
+          "deltaOverMonolithRaw": 0,
+          "deltaOverMonolithGzip": 0,
+          "frameworkCopies": {
+            "react": 1,
+            "vue": 1
+          },
+          "frameworkRenderedBytes": {
+            "react": 561479,
+            "vue": 159008
+          },
+          "duplicatedModules": {
+            "count": 0,
+            "renderedBytes": 0,
+            "ids": []
+          }
+        }
+      },
+      "binaryTest": {
+        "independentBuildPossible": false,
+        "baselineMarkerVisible": true,
+        "baselineServedBytesContainMarker": true,
+        "markerVisibleAfterMfeOnlyDeploy": false,
+        "shellArtifactsChanged": false,
+        "servedBytesContainNewMarker": false,
+        "reflectsWithoutShellRebuild": false,
+        "stepsAttempted": [],
+        "stepsUntilMarkerVisible": [
+          "node tools/build.ts --form 00-monolito --target shell",
+          "node tools/deploy.ts --form 00-monolito --target shell"
+        ],
+        "markerVisibleAfterFullChain": true,
+        "shellArtifactsChangedAfterFullChain": true
+      }
+    },
+    {
+      "form": "01-build-time",
+      "inSyllabus": true,
+      "integration": "build-time",
+      "contractCheckedAt": "build",
+      "frameworkSharing": "bundler",
+      "stableEntryPoints": [],
+      "crossOrigin": null,
+      "ports": [
+        {
+          "port": 8010,
+          "role": "shell",
+          "deliberatelyEmpty": false
+        },
+        {
+          "port": 8011,
+          "role": "mfe-agenda",
+          "deliberatelyEmpty": true
+        },
+        {
+          "port": 8012,
+          "role": "mfe-exames",
+          "deliberatelyEmpty": true
+        }
+      ],
+      "builds": {
+        "bundled": {
+          "deliveredRoles": [
+            "shell"
+          ],
+          "fileCount": 3,
+          "chunkCount": 1,
+          "totalRawBytes": 295409,
+          "totalGzipBytes": 95729,
+          "deltaOverMonolithRaw": 3033,
+          "deltaOverMonolithGzip": 867,
+          "frameworkCopies": {
+            "react": 1,
+            "vue": 1
+          },
+          "frameworkRenderedBytes": {
+            "react": 561479,
+            "vue": 159012
+          },
+          "duplicatedModules": {
+            "count": 0,
+            "renderedBytes": 0,
+            "ids": []
+          }
+        }
+      },
+      "binaryTest": {
+        "independentBuildPossible": true,
+        "baselineMarkerVisible": true,
+        "baselineServedBytesContainMarker": true,
+        "markerVisibleAfterMfeOnlyDeploy": false,
+        "shellArtifactsChanged": false,
+        "servedBytesContainNewMarker": false,
+        "reflectsWithoutShellRebuild": false,
+        "stepsAttempted": [
+          "node tools/build.ts --form 01-build-time --target mfe-exames",
+          "node tools/deploy.ts --form 01-build-time --target mfe-exames"
+        ],
+        "stepsUntilMarkerVisible": [
+          "node tools/build.ts --form 01-build-time --target mfe-exames",
+          "node tools/deploy.ts --form 01-build-time --target mfe-exames",
+          "node tools/version-bump.ts --package mfe-exames --version 1.0.1",
+          "node .yarn/releases/yarn-4.19.0.cjs workspace mfe-exames pack --out ../registry/%s-%v.tgz",
+          "node .yarn/releases/yarn-4.19.0.cjs install",
+          "node tools/build.ts --form 01-build-time --target shell",
+          "node tools/deploy.ts --form 01-build-time --target shell"
+        ],
+        "markerVisibleAfterFullChain": true,
+        "shellArtifactsChangedAfterFullChain": true
+      }
+    },
+    {
+      "form": "02-js-functions",
+      "inSyllabus": true,
+      "integration": "js-functions",
+      "contractCheckedAt": "runtime",
+      "frameworkSharing": "none",
+      "stableEntryPoints": [
+        "entry.js",
+        "entry.css"
+      ],
+      "crossOrigin": {
+        "mechanism": "classic-script",
+        "origin": "http://localhost:8022",
+        "corsHeadersServed": false
+      },
+      "ports": [
+        {
+          "port": 8020,
+          "role": "shell",
+          "deliberatelyEmpty": false
+        },
+        {
+          "port": 8021,
+          "role": "mfe-agenda",
+          "deliberatelyEmpty": false
+        },
+        {
+          "port": 8022,
+          "role": "mfe-exames",
+          "deliberatelyEmpty": false
+        }
+      ],
+      "builds": {
+        "bundled": {
+          "deliveredRoles": [
+            "mfe-agenda",
+            "mfe-exames",
+            "shell"
+          ],
+          "fileCount": 7,
+          "chunkCount": 3,
+          "totalRawBytes": 297590,
+          "totalGzipBytes": 97543,
+          "deltaOverMonolithRaw": 5214,
+          "deltaOverMonolithGzip": 2681,
+          "frameworkCopies": {
+            "react": 1,
+            "vue": 1
+          },
+          "frameworkRenderedBytes": {
+            "react": 572596,
+            "vue": 163406
+          },
+          "duplicatedModules": {
+            "count": 3,
+            "renderedBytes": 10898,
+            "ids": [
+              "02-js-functions/bus.ts",
+              "shared/contracts/events.ts",
+              "shared/mock-data/seed.ts"
+            ]
+          }
+        }
+      },
+      "binaryTest": {
+        "independentBuildPossible": true,
+        "baselineMarkerVisible": true,
+        "baselineServedBytesContainMarker": true,
+        "markerVisibleAfterMfeOnlyDeploy": true,
+        "shellArtifactsChanged": false,
+        "servedBytesContainNewMarker": true,
+        "reflectsWithoutShellRebuild": true,
+        "stepsAttempted": [
+          "node tools/build.ts --form 02-js-functions --target mfe-exames",
+          "node tools/deploy.ts --form 02-js-functions --target mfe-exames"
+        ],
+        "stepsUntilMarkerVisible": [
+          "node tools/build.ts --form 02-js-functions --target mfe-exames",
+          "node tools/deploy.ts --form 02-js-functions --target mfe-exames"
+        ],
+        "markerVisibleAfterFullChain": true,
+        "shellArtifactsChangedAfterFullChain": false
+      }
+    }
+  ]
+}
