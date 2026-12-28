@@ -15,7 +15,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
-import { GZIP_LEVEL, BUILD_MINIFY, BUILD_TARGET } from '../shared/build/vite.base.ts'
+import { GZIP_LEVEL, BUILD_MINIFY, BUILD_TARGET } from '../shared/build/params.ts'
 import { FORMS, FORM_IDS, REPO_ROOT, originFor, type FormId } from '../tools/forms.ts'
 import { startServers } from '../tools/serve.ts'
 import { measureAll } from './bundles/measure.ts'

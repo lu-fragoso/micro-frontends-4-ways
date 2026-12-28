@@ -37,7 +37,7 @@ const YARN = '.yarn/releases/yarn-4.19.0.cjs'
 
 // --- mutacao sentinela -------------------------------------------------------
 
-function setMarker(value: string): void {
+export function setMarker(value: string): void {
   const source = readFileSync(MARKER_FILE, 'utf8')
   const replaced = source.replace(
     /export const EXAMES_BUILD_MARKER = '[^']*'/,
@@ -56,14 +56,14 @@ function setMarker(value: string): void {
  * tres formas. Procurar `v2` solto apanharia nomes de variavel minificados —
  * e um campo que casa com ruido e um campo que mente.
  */
-function markerLiteral(value: string): RegExp {
+export function markerLiteral(value: string): RegExp {
   return new RegExp(`(['"\`])${value}\\1`)
 }
 
 // --- observacao --------------------------------------------------------------
 
 /** So o que as PORTAS servem. O registry do `01-build-time` nao entra: nenhum navegador o alcanca. */
-function servedBytesContain(form: FormId, marker: string): boolean {
+export function servedBytesContain(form: FormId, marker: string): boolean {
   const pattern = markerLiteral(marker)
   for (const binding of FORMS[form].ports) {
     for (const file of listFilesRecursive(binding.servedDir)) {
@@ -73,7 +73,7 @@ function servedBytesContain(form: FormId, marker: string): boolean {
   return false
 }
 
-function hashShellArtifacts(form: FormId): string {
+export function hashShellArtifacts(form: FormId): string {
   const shellDir = buildTarget(form, 'shell').deployDir
   const digest = createHash('sha256')
   for (const file of listFilesRecursive(shellDir)) {
@@ -83,7 +83,7 @@ function hashShellArtifacts(form: FormId): string {
   return digest.digest('hex')
 }
 
-async function readMarkerFromPage(browser: Browser, url: string): Promise<string | null> {
+export async function readMarkerFromPage(browser: Browser, url: string): Promise<string | null> {
   // Contexto novo a cada leitura: cache de navegador vazio. Um `true` lido de
   // cache seria a terceira vez que este portfolio publica um verde pelo motivo
   // errado.

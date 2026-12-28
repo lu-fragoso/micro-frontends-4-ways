@@ -21,10 +21,10 @@
 import { gzipSync } from 'node:zlib'
 import { readFileSync } from 'node:fs'
 import { relative } from 'node:path'
-import { GZIP_LEVEL } from '../../shared/build/vite.base.ts'
+import { GZIP_LEVEL } from '../../shared/build/params.ts'
 import { listFilesRecursive } from '../../tools/deploy.ts'
 import { FORMS, REPO_ROOT, metaFileFor, type FormId, type Role } from '../../tools/forms.ts'
-import type { BuildMeta } from '../../shared/build/vite.base.ts'
+import type { BuildMeta } from '../../shared/build/params.ts'
 
 /**
  * Prefixos de modulo por framework.

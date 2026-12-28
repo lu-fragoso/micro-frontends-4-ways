@@ -1478,10 +1478,10 @@ __metadata:
 
 "mfe-exames@file:../registry/mfe-exames-1.0.0.tgz::locator=build-time-shell%40workspace%3A01-build-time%2Fshell":
   version: 1.0.0
-  resolution: "mfe-exames@file:../registry/mfe-exames-1.0.0.tgz#../registry/mfe-exames-1.0.0.tgz::hash=8fe599&locator=build-time-shell%40workspace%3A01-build-time%2Fshell"
+  resolution: "mfe-exames@file:../registry/mfe-exames-1.0.0.tgz#../registry/mfe-exames-1.0.0.tgz::hash=9d607a&locator=build-time-shell%40workspace%3A01-build-time%2Fshell"
   peerDependencies:
     vue: ^3.5.48
-  checksum: 10c0/479f51e9ab805a850da35fbd6b49173d83d6ec55e035eb0660628bc3166f336b5a250ce68e765b01f531d7c95e20d40aa8b49a79067b4202cd31539110ddaf03
+  checksum: 10c0/f152c7ebfb0554fc7a04ccae6b872cf66537db244c0be9c38ecbe1ce063e81b2e3ef91628081543e6938c0942d91adceef2258cd77147bb0242bdc2fbdd9298a
   languageName: node
   linkType: hard
 

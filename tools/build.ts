@@ -6,6 +6,10 @@
 // minificadores; manter a chamada num lugar so e o que garante que `target`,
 // `minify` e `sourcemap` sao de fato iguais nas tres.
 
+// Primeiro import do arquivo, e tem de continuar sendo: ele fixa o NODE_ENV
+// antes que o `import` do Vite e dos plugins alcance o `@vue/compiler-core`.
+// Ver shared/build/production-env.ts.
+import '../shared/build/production-env.ts'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
