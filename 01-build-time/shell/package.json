@@ -1,0 +1,13 @@
+{
+  "name": "build-time-shell",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "mfe-agenda": "file:../registry/mfe-agenda-1.0.0.tgz",
+    "mfe-exames": "file:../registry/mfe-exames-1.0.0.tgz",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vue": "^3.5.48"
+  }
+}
