@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portal hospitalar — 00-monolito</title>
+  </head>
+  <body>
+    <!-- O piso. Uma aplicacao so, com as duas interfaces, sem nenhuma maquina
+         de integracao: nao ha pacote publicado, nao ha script de outra origem,
+         nao ha contrato de montagem. E o contrafactual da pergunta anterior do
+         README — "eu preciso mesmo de micro frontends?". -->
+    <div class="portal">
+      <header class="portal__header">
+        <h1 class="portal__title">Portal hospitalar</h1>
+        <p class="portal__form" data-testid="form-id">00-monolito · monolito de controle</p>
+        <nav class="portal__nav" data-testid="portal-nav">
+          <a href="#/portal" data-route="portal">Portal</a>
+          <a href="#/agenda" data-route="agenda">Agenda</a>
+          <a href="#/exames" data-route="exames">Exames</a>
+        </nav>
+      </header>
+      <main class="portal__panes" data-testid="portal-panes">
+        <div class="portal__slot" id="slot-agenda"></div>
+        <div class="portal__slot" id="slot-exames"></div>
+      </main>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
