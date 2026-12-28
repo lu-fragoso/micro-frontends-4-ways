@@ -126,6 +126,38 @@ describe('published claims', () => {
     }
   })
 
+  // A varredura generica: todo numero com agrupamento de milhar escrito nos
+  // dois textos tem de existir como valor numerico em algum lugar do
+  // `results.json`. E a versao executavel da regra "nenhuma afirmacao numerica
+  // sem caminho no artefato de medicao" — o resto do spec confere numeros
+  // nomeados, este apanha o que for acrescentado depois.
+  it('writes no grouped figure that the measurement does not contain', () => {
+    const published = new Set<string>()
+    const collect = (value: unknown): void => {
+      if (typeof value === 'number') {
+        published.add(fmt(value))
+        return
+      }
+      if (Array.isArray(value)) {
+        value.forEach(collect)
+        return
+      }
+      if (typeof value === 'object' && value !== null) Object.values(value).forEach(collect)
+    }
+    collect(results)
+
+    // Blocos de codigo saem da varredura: um `curl` colado e EVIDENCIA, nao
+    // afirmacao — e `HTTP/1.1 404` casaria com o padrao de agrupamento de
+    // milhar sem ser numero nenhum.
+    const prose = bothReadmes.replace(/```[\s\S]*?```/g, '')
+    const written = new Set(prose.match(/\d{1,3}(?: \d{3})+/g) ?? [])
+    const unanchored = [...written].filter((figure) => !published.has(figure))
+    expect(
+      unanchored,
+      'these figures appear in the prose and nowhere in benchmark/results.json',
+    ).toEqual([])
+  })
+
   it('does not claim CORS headers the origin never served', () => {
     expect(row('02-js-functions').crossOrigin?.corsHeadersServed).toBe(false)
     expect(bothReadmes).toContain('`corsHeadersServed: false`')

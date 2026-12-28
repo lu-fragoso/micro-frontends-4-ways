@@ -88,10 +88,24 @@ mostra. Trecho de `benchmark/results.json`:
   `shellArtifactsChanged: false` com `markerVisibleAfterMfeOnlyDeploy: true`.
 
 **E o preço do `sim`, que vem junto:** uma URL que não muda não pode ser servida
-com cache imutável. O `entry.js` sai com `cache-control: no-cache` e precisa de
-revalidação a cada carga de página, enquanto os artefatos com hash do
-`01-build-time` saem `immutable`. A integração em runtime compra independência
-de pipeline vendendo imutabilidade de cache no ponto de entrada.
+com cache imutável. A integração em runtime compra independência de pipeline
+vendendo imutabilidade de cache no ponto de entrada, e o par de cabeçalhos é a
+evidência:
+
+```console
+$ curl -s -I http://localhost:8010/assets/index-Cl04VJ3x.js   # 01-build-time, nome com hash
+cache-control: public, max-age=31536000, immutable
+
+$ curl -s -I http://localhost:8022/entry.js                   # 02-js-functions, nome estavel
+cache-control: no-cache
+```
+
+(O hash no nome do primeiro muda a cada build; o segundo é o nome que não pode
+mudar.) O `entry.js` precisa ser revalidado a cada carga de página. Com `ETag` e
+`304` o custo real de uma revalidação é um round-trip, não os bytes — e
+round-trip não é mensurável neste setup (servidor local, mesmo host).
+`uncacheableRawBytes`, a métrica que quantificaria essa superfície, é da Task 5
+e não foi construída.
 
 ### Como o teste se recusa a mentir
 
