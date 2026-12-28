@@ -1,0 +1,83 @@
+# CI do micro-frontends-4-ways.
+#
+# A ordem importa e nao e arbitraria: o guarda de determinismo so significa
+# alguma coisa depois de a barra funcional ter passado. Um `results.json`
+# identico entre duas execucoes sobre tres paginas quebradas seria um numero
+# reproduzivel sobre nada.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Yarn 4, sempre. Nunca `npm`, nunca `npx` — nem para o Playwright, cuja
+      # documentacao inteira diz `npx playwright install`. E a violacao mais
+      # provavel da regra de gerenciador de pacotes em todo o projeto.
+      - run: corepack enable
+
+      - name: fail if an npm lockfile appeared
+        run: |
+          if [ -f package-lock.json ]; then
+            echo "package-lock.json is not allowed — this repository is Yarn 4 only"
+            exit 1
+          fi
+
+      - run: yarn install --immutable
+
+      - run: yarn depcruise
+
+      - run: yarn typecheck
+
+      - run: yarn build:all
+
+      - run: yarn deploy:all
+
+      # `yarn test` vem DEPOIS do build de proposito: `measure.spec.ts`
+      # recalcula a medicao a partir de `.deploy/` e compara com o
+      # `results.json` versionado. Sem essa ordem, o pino de bytes estaria
+      # conferindo o JSON contra ele mesmo.
+      - run: yarn test
+
+      # O pacote publicado corresponde a fonte?
+      #
+      # `yarn pack` e byte a byte deterministico, entao reconstruir sem mudar o
+      # codigo deixa os tarballs de `01-build-time/registry/` intactos. Um diff
+      # aqui significa exatamente uma coisa: alguem mudou a interface e nao
+      # republicou o pacote de tempo de build — e o shell esta servindo a
+      # versao antiga, que e precisamente o comportamento que esta forma tem.
+      - name: published build-time packages match the source
+        run: git diff --exit-code 01-build-time/registry
+
+      - run: yarn playwright install --with-deps chromium
+
+      # A barra funcional, contra os artefatos construidos e servidos.
+      - run: yarn test:e2e
+
+      # O teste binario da §5.3. Ele muta o marcador, reconstroi, redeploya e
+      # restaura — e assere que a arvore voltou ao estado em que estava.
+      - run: yarn binary-test
+
+      - run: yarn benchmark
+
+      - name: the published measurement reproduces
+        run: git diff --exit-code benchmark/results.json benchmark/binary-test/outcome.json
+
+      # Duas execucoes do benchmark, byte a byte iguais. Se falhar, as
+      # suspeitas na ordem: sourcemap ligado, banner com data, nomes de chunk
+      # dependentes de ordem de resolucao, CRLF. Nunca "rodar de novo ate
+      # passar".
+      - run: yarn benchmark
+
+      - name: two runs produce an identical results.json
+        run: git diff --exit-code benchmark/results.json
